@@ -1,0 +1,9 @@
+[submodule "hypervisor"]
+	path = hypervisor
+	url = https://github.com/projectacrn/acrn-hypervisor.git
+[submodule "rtems-core"]
+	path = rtems-core
+	url = https://github.com/RTEMS/rtems.git
+[submodule "pok-avionics"]
+	path = pok-avionics
+	url = https://github.com/pok-kernel/pok.git
