@@ -1,0 +1,52 @@
+# SPDX-License-Identifier: BSD-2-Clause
+
+#  COPYRIGHT (c) 1989-1997.
+#  On-Line Applications Research Corporation (OAR).
+
+#
+# Redistribution and use in source and binary forms, with or without
+# modification, are permitted provided that the following conditions
+# are met:
+# 1. Redistributions of source code must retain the above copyright
+#    notice, this list of conditions and the following disclaimer.
+# 2. Redistributions in binary form must reproduce the above copyright
+#    notice, this list of conditions and the following disclaimer in the
+#    documentation and/or other materials provided with the distribution.
+#
+# THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+# AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+# IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
+# ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER OR CONTRIBUTORS BE
+# LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
+# CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF
+# SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
+# INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
+# CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
+# ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
+# POSSIBILITY OF SUCH DAMAGE.
+
+This file describes the directives and concepts tested by this test set.
+
+test set name:  test1
+
+directives:
+  _Object_Allocate, _Object_Free, _Object_Extend_information, 
+  _Object_Shrink_information
+
+concepts:
+
+  a.  Verifies when the auto-extend is false the number of objects does
+      not grow, and the number of objects is the maximum number specified
+      in the Configuration table.
+
+  b.  Verify the re-allocation of index numbers, and a block of objects is
+      freed while another remains yet all it objects are not in
+      use. Four blocks of the allocation size of objects are created,
+      then the first and third blocks are freed. Only the first
+      block's memory will be released, while the second remains. This
+      is due the allocation hystersis.
+
+  c.  Allocate as many objects are the work-space can hold. Free objects
+      from a number of blocks with-out freeing the blocks. Free the remaining
+      blocks.
+
